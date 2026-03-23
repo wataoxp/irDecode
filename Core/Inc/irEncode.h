@@ -27,7 +27,7 @@ private:
 	uint32_t EncodeAEHA(uint32_t*,uint32_t num);
 public:
 	irEncode(irEncodeUnits::EncodePulseData* address);
-	uint32_t Encode(uint32_t*,Infrared::FormatSymbol type,uint32_t num);
+	uint32_t Encode(uint32_t*,Infrared::FormatSymbol type,uint32_t num = 0);
 	uint32_t SetEncodeAddress(irEncodeUnits::EncodePulseData* buffer);
 	irEncodeUnits::EncodePulseData* GetEncodeAddress(void);
 };

@@ -96,7 +96,7 @@ namespace FormatAEHA{
 	}EncodeTiming;
 }
 
-static inline uint32_t LSBtoMSB(uint32_t Binary)
+static inline uint32_t ByteSwap(uint32_t Binary)
 {
 	uint32_t msb = 0;
 
