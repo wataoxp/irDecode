@@ -75,10 +75,14 @@ int main(void)
 		dma.StopDMA(LL_DMA_CHANNEL_1);
 
 		LL_TIM_EnableIT_CC1(TIM3);
-		DecodeSize = RxIR.Decode();
+		DecodeSize = RxIR.Decode(RxIR::rxMaxBufSize);
 
-		sprintf(str,"0x%08lX",RxIR.GetDecodeWord(DecodeSize));
+		sprintf(str,"0x%08lX",RxIR.GetDecodeWord(0));
 		lcd.PointClear(0);
+		lcd.StringLCD(str, strlen(str));
+
+		sprintf(str,"0x%08lX",RxIR.GetDecodeWord(1));
+		lcd.PointClear(1);
 		lcd.StringLCD(str, strlen(str));
 	}
 }

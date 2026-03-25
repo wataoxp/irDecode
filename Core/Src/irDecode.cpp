@@ -17,27 +17,27 @@ irDecode::irDecode(const uint16_t* address)
 	PulseDMABuffer = address;
 }
 
-uint32_t irDecode::Decode(void)
+uint32_t irDecode::Decode(uint32_t size)
 {
 	uint32_t DecodeCount = 0;
 
 	//未満で判定するので余裕を持った値に
 
-	if(PulseDMABuffer[1] < FormatAEHA::LeaderCode+200)
+	if(PulseDMABuffer[1] < FormatAEHA::LeaderCode+500)
 	{
 		//リピートコードは無いのでデータ部分から渡す
-		DecodeCount = DecodeAEHA(&PulseDMABuffer[2]);
+		DecodeCount = DecodeAEHA(&PulseDMABuffer[2],size);
 	}
 	else if(PulseDMABuffer[1] < FormatNEC::LeaderCode+2000)
 	{
 		//リピートコード判定用にリーダーコードも渡す
-		DecodeCount = DecodeNEC(&PulseDMABuffer[1]);
+		DecodeCount = DecodeNEC(&PulseDMABuffer[1],size);
 	}
 
 	return DecodeCount;
 }
 
-uint32_t irDecode::DecodeNEC(const uint16_t*Address)
+uint32_t irDecode::DecodeNEC(const uint16_t*Address,uint32_t size)
 {
 	const uint16_t *PulseNEC = Address;
 
@@ -52,7 +52,7 @@ uint32_t irDecode::DecodeNEC(const uint16_t*Address)
 		return 0;
 	}
 
-	while(PulseNEC[num] > FormatNEC::Turn)
+	while(PulseNEC[num] > FormatNEC::Turn && num < size)
 	{
 		if(PulseNEC[num] > FormatNEC::HighPeriod)
 		{
@@ -67,7 +67,7 @@ uint32_t irDecode::DecodeNEC(const uint16_t*Address)
 	return 0;
 }
 
-uint32_t irDecode::DecodeAEHA(const uint16_t*Address)
+uint32_t irDecode::DecodeAEHA(const uint16_t*Address,uint32_t size)
 {
 	const uint16_t *PulseAEHA = Address;
 
@@ -77,7 +77,7 @@ uint32_t irDecode::DecodeAEHA(const uint16_t*Address)
 
 	memset(DecodeBuffer,0,sizeof(DecodeBuffer));
 
-	while(PulseAEHA[num] > FormatAEHA::Turn)
+	while(PulseAEHA[num] > FormatAEHA::Turn && num < size)
 	{
 		if(PulseAEHA[num] > FormatAEHA::HighPeriod)
 		{

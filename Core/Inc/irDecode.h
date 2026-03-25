@@ -16,14 +16,14 @@ namespace irDecodeUnits{
 
 class irDecode{
 private:
-	const uint16_t *PulseDMABuffer;							// DMA受信バッファを管理
+	const uint16_t *PulseDMABuffer;								// DMA受信バッファを管理
 	uint32_t DecodeBuffer[irDecodeUnits::DecodeBufLength];		// デコード後のバイトデータ
 
-	uint32_t DecodeNEC(const uint16_t*Address);
-	uint32_t DecodeAEHA(const uint16_t*Address);
+	uint32_t DecodeNEC(const uint16_t*Address,uint32_t size);
+	uint32_t DecodeAEHA(const uint16_t*Address,uint32_t size);
 public:
 	irDecode(const uint16_t* address);
-	uint32_t Decode(void);
+	uint32_t Decode(uint32_t size);
 
 	void SetDecodeBit(uint32_t count);
 	uint32_t GetDecodeBit(void);
