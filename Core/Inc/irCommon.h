@@ -28,7 +28,7 @@ namespace FormatNEC{
 	}BufferSize;
 
 	typedef enum{
-		Turn = 500,
+		Turn = 560,
 		LeaderCode = Turn * 24,
 		RepeatCode = Turn * 20,
 		RepeatThreshold = 2000,
